@@ -1,0 +1,20 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<h2>All Posts</h2>
+
+{% for post in posts %}
+  <h3>{{ post.title }}</h3>
+  <p>{{ post.description }}</p>
+
+  {% if post.image %}
+    <img src="{{ post.image.url }}" alt="Post image" width="200">
+  {% endif %}
+
+  <p><i>by {{ post.user.username }} • {{ post.created_at }}</i></p>
+  <hr>
+{% empty %}
+  <p>No posts yet.</p>
+{% endfor %}
+
+{% endblock %}

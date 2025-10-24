@@ -1,0 +1,23 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+<h2>Search User</h2>
+
+<form method="get" action="{% url 'search_user' %}">
+    <input type="text" name="q" placeholder="Enter username..." value="{{ query }}">
+    <button type="submit">Search</button>
+</form>
+
+{% if query %}
+    <h3>Results for "{{ query }}"</h3>
+    {% if users %}
+        <ul>
+        {% for u in users %}
+            <li><a href="{% url 'profile' u.username %}">{{ u.username }}</a></li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No users found.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}
